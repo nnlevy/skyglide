@@ -1,4 +1,5 @@
 // index.js — SkyGlide 3‑D Worker (must be at repo root!)
+import { handleOraAx } from "./oraAx.js";
 
 const html = `<!DOCTYPE html><html lang="en"><head>
 <meta charset="utf-8"><title>SkyGlide 🕊️</title>
@@ -9,7 +10,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bde0fe;font-family:sa
 .hint{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
       font-size:.9rem;color:#fff9;text-shadow:0 0 3px #000}
 canvas{display:block}
+.about{position:fixed;top:1rem;right:1rem;max-width:22rem;padding:.75rem 1rem;border-radius:.5rem;background:#0008;color:#fff;font-size:.85rem;line-height:1.4;pointer-events:none}
+.about h1{margin:0 0 .35rem;font-size:1.05rem}
+.about p{margin:0}
 </style></head><body>
+<main class="about"><h1>SkyGlide — fly a 3D bird in your browser</h1><p>Steer a glider bird through an open sky with the arrow keys, press space to flap for a speed boost, and collect the glowing golden orbs to raise your score. SkyGlide runs entirely in your browser using WebGL on a desktop keyboard, with nothing to install.</p></main>
 <div id="score">Score 0</div><div class="hint">arrow keys = steer | space = flap</div>
 <script type="module">
 import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
@@ -53,6 +58,8 @@ animate();
 
 export default {
   fetch(req) {
+    const ax = handleOraAx(req);
+    if (ax) return ax;
     const path=new URL(req.url).pathname;
     if(path==='/'||path==='/index.html')
       return new Response(html,{headers:{'content-type':'text/html;charset=utf-8'}});
